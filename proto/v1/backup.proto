@@ -92,12 +92,29 @@ message GetBackupFileListResponse {
 }
 
 message GetAvailableCopiesRequest {
+    // Фильтр выборки копий. Пустая строка возвращает копии всех VPS клиента всех типов.
+    // Условия соединяются AND, OR и NOT, строковые значения берутся в двойные кавычки.
+    // Поддерживаемые поля:
+    //   vps_id = "<uuid>"  копии одной VPS, поддерживаются = и !=
+    //   type = "file"      только файловые копии
+    //   type = "disk"      только дисковые копии
+    // Поле type допускается только как условие на верхнем уровне или в цепочке AND
+    // и поддерживает только оператор =. Например: type = "disk" AND vps_id = "<uuid>"
     string filter = 1;
+
+    // Смещение для пагинации
+    uint32 offset = 2;
+
+    // Лимит записей для пагинации (от 1 до 9999)
+    uint32 limit = 3;
 }
 
 message GetAvailableCopiesResponse {
-    // Список копий
+    // Список копий, файловые и дисковые вперемешку, отсортированы по дате
     repeated structures.CopyInfo copy = 1;
+
+    // Общее количество копий
+    uint32 total_count = 2;
 }
 
 message RestoreFileRequest {

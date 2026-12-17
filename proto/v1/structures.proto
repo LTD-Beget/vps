@@ -105,6 +105,18 @@ message CopyInfo {
     // ПО, которое было установлено на момент создания резервной копии
     structures.InstalledSoftwareInfo installed_software = 8;
 
+    // Тип резервной копии
+    CopyType type = 10;
+
+    // Детали, специфичные для типа копии
+    oneof details {
+        // Детали файловой копии
+        FileCopyDetails file = 11;
+
+        // Детали дисковой копии
+        DiskCopyDetails disk = 12;
+    }
+
     message Configuration {
         // Количество ядер процессора
         uint32 cpu_count = 1;
@@ -202,6 +214,25 @@ message OrderInfo {
         // Восстановление
         RESTORE = 1;
     }
+}
+
+// Тип резервной копии
+enum CopyType {
+    // Файловая копия (существующие автоматические бэкапы)
+    FILE = 0;
+
+    // Дисковая копия (по политике или созданная вручную)
+    DISK = 1;
+}
+
+// Детали файловой копии
+message FileCopyDetails {
+    // Зарезервировано, полей нет: существующее поведение файловых копий не меняется
+}
+
+// Детали дисковой копии
+message DiskCopyDetails {
+    // Пока полей нет
 }
 
 message PrivateNetwork {
