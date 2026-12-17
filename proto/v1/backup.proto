@@ -106,10 +106,13 @@ message GetAvailableCopiesRequest {
 
 message GetAvailableCopiesResponse {
     // Список копий, файловые и дисковые вперемешку, отсортированы по дате
-    repeated structures.CopyInfo copy = 1;
+    repeated structures.CopyInfo copy = 1 [deprecated = true];
 
-    // Общее количество копий
+    // Общее количество VPS, подходящих под фильтр
     uint32 total_count = 2;
+
+    // Страница VPS с их копиями
+    repeated structures.VpsCopy vps_copies = 3;
 }
 
 message RestoreFileRequest {
