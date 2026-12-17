@@ -226,14 +226,10 @@ enum CopyType {
 }
 
 // Детали файловой копии
-message FileCopyDetails {
-    // Дополнительных полей нет
-}
+message FileCopyDetails {}
 
 // Детали дисковой копии
-message DiskCopyDetails {
-    // Дополнительных полей пока нет
-}
+message DiskCopyDetails {}
 
 message PrivateNetwork {
     // Идентификатор сети
