@@ -85,10 +85,10 @@ message CopyInfo {
     uint64 id = 1;
 
     // Идентификатор VPS, в формате uuid v4
-    string vps_id = 6 [deprecated = true];
+    string vps_id = 6;
 
     // Имя VPS, с которого создавалась резервная копия
-    string vps_name = 7 [deprecated = true];
+    string vps_name = 7;
 
     // Дата создания копии в RFC3339
     string date = 2;
@@ -97,7 +97,7 @@ message CopyInfo {
     uint64 size = 4;
 
     // Регион, в котором доступна копия
-    string region = 9 [deprecated = true];
+    string region = 9;
 
     // Конфигурация, которая использовалась сервером в момент создания резервной копии
     Configuration configuration = 5;
@@ -127,23 +127,6 @@ message CopyInfo {
         // Объем оперативной памяти в Мб
         uint32 memory = 3;
     }
-}
-
-message VpsCopy {
-    // Идентификатор VPS, в формате uuid v4
-    string id = 1;
-
-    // Имя VPS
-    string name = 2;
-
-    // Регион, в котором находится VPS
-    string region = 3;
-
-    // VPS удалена, копии остаются доступны
-    bool is_deleted = 4;
-
-    // Все доступные копии VPS
-    repeated CopyInfo copies = 5;
 }
 
 message OrderInfo {
