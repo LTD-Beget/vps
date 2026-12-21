@@ -92,24 +92,12 @@ message GetBackupFileListResponse {
 }
 
 message GetAvailableCopiesRequest {
-    // Многосоставной фильтр. Пример: `vps_id = "<uuid>" AND type = "disk"`
-    // Поддерживаемые поля: vps_id (= и !=), type (только = и только в цепочке AND)
-    // Пустая строка возвращает копии всех VPS клиента всех типов
     string filter = 1;
-
-    // Смещение для пагинации
-    uint32 offset = 2;
-
-    // Лимит записей для пагинации (от 1 до 9999)
-    uint32 limit = 3;
 }
 
 message GetAvailableCopiesResponse {
-    // Список копий, файловые и дисковые вперемешку, отсортированы по дате
+    // Список копий
     repeated structures.CopyInfo copy = 1;
-
-    // Общее количество копий
-    uint32 total_count = 2;
 }
 
 message RestoreFileRequest {
